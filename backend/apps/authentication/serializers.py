@@ -7,6 +7,8 @@ class RegisterSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = User
+        # TODO(security): En producción, remover is_merchant/is_customer de la entrada pública
+        # y mover la activación de vendedor a un flujo separado de onboarding/KYC.
         fields = ('id', 'email', 'username', 'password', 'is_merchant', 'is_customer')
         extra_kwargs = {
             'password': {
@@ -24,7 +26,3 @@ class RegisterSerializer(serializers.ModelSerializer):
             is_customer=validated_data.get('is_customer', True)
         )
         return user
-
-class UserProfileSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
